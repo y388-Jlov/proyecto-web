@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Perdóname</title>
+  <style>
+    body{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      background:#ffeef2;
+      font-family:sans-serif;
+      flex-direction:column;
+      text-align:center;
+    }
+
+    .box{
+      background:white;
+      padding:40px;
+      border-radius:25px;
+      box-shadow:0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    img{
+      width:170px;
+      margin-bottom:15px;
+      transition:0.3s;
+    }
+
+    h1{
+      margin-bottom:5px;
+    }
+
+    button{
+      padding:12px 30px;
+      margin:10px;
+      border:none;
+      border-radius:12px;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    #yes{
+      background:#4CAF50;
+      color:white;
+    }
+
+    #no{
+      background:#ff4d4d;
+      color:white;
+    }
+
+    #message{
+      margin-top:10px;
+      min-height:24px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <h1>Perdóname</h1>
+
+  <img id="catImage" src="https://i.postimg.cc/LhSsJfRt/IMG-20260217-WA0318.jpg">
+  
+  <h2>¿ Me perdonasss? </h2>
+
+  <button id="yes" onclick="love()">Si, obvio. ;3</button>
+  <button id="no" onclick="shrinkNo()">No, ya deja de joder. 😾</button>
+
+  <div id="message"></div>
+
+</div>
+
+<script>
+
+let noSize = 16;
+let yesSize = 16;
+let clickCount = 0;
+
+const messages = [
+  "¿Seguraaa?",
+  "¿Super seguraaa?",
+  "¿Siiii? 💔",
+  "Anda, no seas mala conmigo:<",
+  "Ya dale qué si, pliss 😔",
+  "Te lo ruegoo 😭",
+  "😿"
+];
+
+function love(){
+
+  document.getElementById("catImage").src =
+  "https://i.postimg.cc/vDym49Mt/IMG-20260217-WA0319.jpg";
+
+  document.getElementById("message").innerHTML = `
+    <h2>YEIIII, ya sabia yo ñejeje 😼 tiamo muchote, mi amol. <3</h2>
+  `;
+
+  document.getElementById("yes").style.display = "none";
+  document.getElementById("no").style.display = "none";
+}
+
+function shrinkNo(){
+
+  clickCount++;
+
+  document.getElementById("catImage").src =
+  "https://i.postimg.cc/LhSsJfRz/afbb4803e2b0cc98aa400a0f2db1e1ea.jpg";
+
+  // Ahora se hace MUCHO más pequeño
+  noSize -= 4;
+  yesSize += 6;
+
+  if(noSize < 2){
+    noSize = 2;
+  }
+
+  document.getElementById("no").style.fontSize = noSize + "px";
+  document.getElementById("yes").style.fontSize = yesSize + "px";
+
+  let index = clickCount - 1;
+  if(index >= messages.length){
+    index = messages.length - 1;
+  }
+
+  document.getElementById("message").innerText = messages[index];
+}
+
+</script>
+
+</body>
+</html>
